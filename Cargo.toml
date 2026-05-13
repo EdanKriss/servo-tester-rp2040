@@ -1,0 +1,56 @@
+[package]
+name = "servo-tester-rp2040"
+version = "0.1.0"
+edition = "2021"
+description = "Web-controlled servo tester firmware for Raspberry Pi Pico W"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# Embassy
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread", "embassy-time-driver"] }
+embassy-rp        = { version = "0.10", features = ["rt", "rp2040", "time-driver", "critical-section-impl", "unstable-pac"] }
+embassy-time      = { version = "0.5" }
+embassy-sync      = { version = "0.8" }
+embassy-futures   = { version = "0.1" }
+embassy-net       = { version = "0.9", features = ["tcp", "udp", "dhcpv4", "medium-ethernet", "proto-ipv4", "dns"] }
+
+# Pico W WiFi
+cyw43     = { version = "0.7", features = ["firmware-logs"] }
+cyw43-pio = { version = "0.10" }
+
+# HTTP server
+picoserve = { version = "0.18", features = ["embassy", "json"] }
+
+# OLED
+ssd1306            = { version = "0.10", default-features = false, features = ["graphics"] }
+embedded-graphics  = { version = "0.8" }
+
+# Misc
+static_cell      = "2.1"
+heapless         = "0.8"
+serde            = { version = "1.0", default-features = false, features = ["derive"] }
+fixed            = "1"
+rand             = { version = "0.8", default-features = false }
+# RP2040 is a Cortex-M0+ with no native atomic CAS — let portable-atomic
+# emulate via critical sections so any dep that needs CAS works.
+portable-atomic  = { version = "1.6", features = ["critical-section"] }
+
+# Cortex-M
+cortex-m    = { version = "0.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+
+# Panic handler
+panic-halt = "1.0"
+
+[profile.release]
+codegen-units = 1
+debug         = 2
+lto           = "fat"
+opt-level     = "z"
+overflow-checks = false
+
+[profile.dev]
+codegen-units   = 1
+debug           = 2
+opt-level       = 1
+overflow-checks = true

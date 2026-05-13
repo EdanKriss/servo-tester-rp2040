@@ -1,0 +1,18 @@
+[target.thumbv6m-none-eabi]
+runner = "elf2uf2-rs -d"
+rustflags = [
+  "-C", "link-arg=--nmagic",
+  "-C", "link-arg=-Tlink.x",
+  "-C", "target-cpu=cortex-m0plus",
+]
+
+[build]
+target = "thumbv6m-none-eabi"
+
+[env]
+DEFMT_LOG = "info"
+# Placeholders so `env!()` resolves for rust-analyzer / `cargo check`.
+# `force = false` means a real value from your shell (e.g.
+# `WIFI_SSID="..." cargo run --release`) takes precedence.
+WIFI_SSID     = { value = "", force = false }
+WIFI_PASSWORD = { value = "", force = false }
