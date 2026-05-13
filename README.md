@@ -6,6 +6,8 @@ Web-controlled servo testing firmware for the **Raspberry Pi Pico W**, written i
 - 50 Hz hardware PWM on **GPIO22** by default (build-time configurable).
 - Status (and the assigned IP) shown on a **128×64 SSD1306 OLED** at **I2C0, SDA=GP4, SCL=GP5, address 0x3C**, so you never have to read a log to find the device.
 
+- Compatible with the PicoBricks development kit, which includes the SSD1306 OLED already connected on GPIO 4/5.
+
 ## Hardware
 
 | Pin | Function |
